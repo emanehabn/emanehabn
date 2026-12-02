@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Eman Ehab Nasef — ML Engineer & Researcher</title>
+  <meta name="description" content="Machine Learning Engineer specializing in Computer Vision, Robust ML, Out-of-Distribution Generalization, and Production LLM/RAG Systems." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #ffffff;
+      --bg-subtle: #f8fafc;
+      --surface: #ffffff;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --accent: #1d4ed8;
+      --accent-soft: #eff6ff;
+      --coral: #e05a47;
+      --coral-soft: #fef2f0;
+      --radius: 10px;
+      --max-w: 960px;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0b1120;
+      --bg-subtle: #111827;
+      --surface: #131c31;
+      --border: #1e293b;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --accent: #60a5fa;
+      --accent-soft: rgba(96, 165, 250, 0.12);
+      --coral: #f87171;
+      --coral-soft: rgba(248, 113, 113, 0.12);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .container {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    /* Navigation */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: color-mix(in srgb, var(--bg) 88%, transparent);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+    }
+
+    .nav-brand {
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--text);
+      letter-spacing: -0.02em;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .theme-btn {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 6px;
+      padding: 0.35rem 0.65rem;
+      font-size: 0.8rem;
+      font-family: 'JetBrains Mono', monospace;
+      cursor: pointer;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 4.5rem 0 3.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero-eyebrow {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.82rem;
+      color: var(--coral);
+      font-weight: 500;
+      margin-bottom: 0.75rem;
+      letter-spacing: 0.02em;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.1rem, 4.5vw, 3rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      margin-bottom: 0.75rem;
+    }
+
+    .hero-subtitle {
+      font-size: 1.15rem;
+      font-weight: 500;
+      color: var(--accent);
+      margin-bottom: 1.25rem;
+    }
+
+    .hero-summary {
+      max-width: 720px;
+      color: var(--text-muted);
+      font-size: 1.02rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: center;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.6rem 1.1rem;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      border: 1px solid var(--border);
+      color: var(--text);
+      background: var(--surface);
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .btn:hover {
+      border-color: var(--accent);
+      text-decoration: none;
+      transform: translateY(-1px);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      opacity: 0.92;
+      color: #ffffff;
+    }
+
+    /* Metrics strip */
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 1rem;
+      margin-top: 2.5rem;
+    }
+
+    .metric-card {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1rem 1.15rem;
+    }
+
+    .metric-val {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .metric-label {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-top: 0.2rem;
+    }
+
+    /* Sections */
+    section {
+      padding: 3.5rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    section:last-of-type { border-bottom: none; }
+
+    .section-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 1.75rem;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    h2 {
+      font-size: 1.4rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .section-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    /* Experience Timeline */
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 1.75rem;
+    }
+
+    .role {
+      display: grid;
+      grid-template-columns: 170px 1fr;
+      gap: 1.25rem;
+    }
+
+    .role-date {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      padding-top: 0.2rem;
+    }
+
+    .role-title {
+      font-size: 1.05rem;
+      font-weight: 600;
+    }
+
+    .role-org {
+      font-size: 0.92rem;
+      color: var(--accent);
+      font-weight: 500;
+      margin-bottom: 0.5rem;
+    }
+
+    .role ul {
+      padding-left: 1.1rem;
+      color: var(--text-muted);
+      font-size: 0.93rem;
+    }
+
+    .role li { margin-bottom: 0.35rem; }
+    .role strong { color: var(--text); font-weight: 600; }
+
+    /* Projects Grid */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1.15rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.85rem;
+      transition: border-color 0.15s ease;
+    }
+
+    .card:hover { border-color: var(--accent); }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.75rem;
+    }
+
+    .card h3 {
+      font-size: 1rem;
+      font-weight: 600;
+      line-height: 1.35;
+    }
+
+    .card-date {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .card p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      padding: 0.2rem 0.55rem;
+      border-radius: 5px;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .tag-coral {
+      background: var(--coral-soft);
+      color: var(--coral);
+    }
+
+    /* Publications */
+    .pub-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+    }
+
+    .pub-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+      padding: 1rem 1.15rem;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+
+    .pub-title {
+      font-weight: 600;
+      font-size: 0.95rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .pub-meta {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    .pub-venue {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      font-weight: 500;
+      padding: 0.25rem 0.6rem;
+      border-radius: 6px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      white-space: nowrap;
+    }
+
+    .pub-venue.preprint {
+      background: var(--coral-soft);
+      color: var(--coral);
+    }
+
+    /* Skills */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.15rem;
+    }
+
+    .skill-group {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.1rem 1.2rem;
+    }
+
+    .skill-group h3 {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--coral);
+      margin-bottom: 0.65rem;
+    }
+
+    .skill-group p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    /* Credentials & Awards */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+    }
+
+    .list-clean {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .list-clean li {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      padding-left: 0.9rem;
+      border-left: 2px solid var(--border);
+    }
+
+    .list-clean strong { color: var(--text); }
+
+    /* Footer */
+    footer {
+      padding: 2.5rem 0;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    @media (max-width: 720px) {
+      .nav-links { display: none; }
+      .role { grid-template-columns: 1fr; gap: 0.35rem; }
+      .two-col { grid-template-columns: 1fr; }
+      .pub-item { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container">
+      <nav>
+        <a href="#" class="nav-brand">Eman Ehab Nasef</a>
+        <ul class="nav-links">
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#publications">Publications</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#education">Education</a></li>
+        </ul>
+        <button class="theme-btn" id="themeToggle" aria-label="Toggle dark mode">Dark</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-eyebrow">CAIRO, EGYPT · OPEN TO RELOCATION</div>
+      <h1>Eman Ehab Nasef</h1>
+      <div class="hero-subtitle">Machine Learning Engineer · Computer Vision · Robust ML · LLM Systems</div>
+      <p class="hero-summary">
+        ML engineer and researcher with 6+ years building computer vision and robust machine learning systems that hold up under real-world distribution shift—spanning medical imaging, scene understanding, and autonomous driving—alongside production LLM/RAG services on Kubernetes, AWS, and GCP.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="mailto:emanehab.ieee@gmail.com">Email Me</a>
+        <a class="btn" href="https://github.com/emanehabn" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn" href="https://linkedin.com/in/emanehabn" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn" href="#publications">Publications</a>
+      </div>
+
+      <div class="metrics">
+        <div class="metric-card">
+          <div class="metric-val">6+ yrs</div>
+          <div class="metric-label">ML, CV & Robust AI Systems</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-val">7 Papers</div>
+          <div class="metric-label">Sci. Rep., JAIR, NeurIPS WiML, EAAMO</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-val">+8.6%</div>
+          <div class="metric-label">Worst-case OOD accuracy gain (X-ray)</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-val">3 Certs</div>
+          <div class="metric-label">AWS · Google Cloud · NVIDIA</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section id="experience">
+      <div class="section-header">
+        <h2>Experience</h2>
+        <span class="section-tag">Research & Engineering</span>
+      </div>
+
+      <div class="timeline">
+        <div class="role">
+          <div class="role-date">Jun 2025 – Present</div>
+          <div>
+            <div class="role-title">Graduate ML Researcher</div>
+            <div class="role-org">Nile University · Cairo</div>
+            <ul>
+              <li>Designed a geometry-aware Mixture-of-Experts, distributionally robust training framework for X-ray diagnosis generalizing to unseen scanner manufacturers, boosting worst-case OOD accuracy by <strong>8.6%</strong>.</li>
+              <li>Built an end-to-end PyTorch pipeline with multi-vendor data versioning, experiment tracking, and systematic ablations across backbones and losses (<strong>21,750 X-ray scans, 7 vendors, 5 classes</strong>).</li>
+              <li>Published first results at <strong>MEDI 2026</strong>; full method under submission. Reviewer for IEEE NILES 2026.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="role">
+          <div class="role-date">Aug 2022 – Jan 2026</div>
+          <div>
+            <div class="role-title">Computer Vision Researcher</div>
+            <div class="role-org">Ro'ya Research Community · Remote</div>
+            <ul>
+              <li>Built end-to-end pixel-level video feature extraction mapped to fMRI neural encoding pipelines for brain activity prediction (<strong>Scientific Reports 2026</strong>; <strong>NeurIPS WiML 2024, 2026</strong>).</li>
+              <li>Contributed to a large-scale analysis of African computer vision research, datasets, and researchers (<strong>JAIR 2024</strong>, <strong>EAAMO 2023</strong>).</li>
+              <li>Co-organized international ML challenges and workshops at Deep Learning Indaba (Ghana) and DS4Health (Rwanda, Nigeria).</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="role">
+          <div class="role-date">Oct 2024 – Jan 2025</div>
+          <div>
+            <div class="role-title">Teaching Assistant</div>
+            <div class="role-org">Egypt University of Informatics</div>
+            <ul>
+              <li>Taught database design (ERD, SQL) labs and supervised student teams shipping products from Figma prototypes to Shopify and Odoo ERP.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="role">
+          <div class="role-date">Jun 2023 – Jul 2024</div>
+          <div>
+            <div class="role-title">AI Research Assistant</div>
+            <div class="role-org">The American University in Cairo</div>
+            <ul>
+              <li>Built a pedestrian-intention prediction pipeline for autonomous driving by converting video to asynchronous polarity-encoded event-camera streams using ROS.</li>
+              <li>Trained Spiking Neural Networks (SNNs) on synthetic data with snnTorch, reaching <strong>97.92%</strong> peak test accuracy.</li>
+              <li>Generated multi-sensor synthetic driving datasets in CARLA (camera, LiDAR, radar, IMU) and evaluated sensor specs for real-world hardware collection.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="role">
+          <div class="role-date">Oct 2020 – Oct 2022</div>
+          <div>
+            <div class="role-title">AI Research Assistant</div>
+            <div class="role-org">Nile University · Cairo</div>
+            <ul>
+              <li>Built a cross-country traffic-sign detector (Germany, USA, India, Russia) using VGG16 and Faster R-CNN teacher-student distillation, achieving <strong>60.60% mAP</strong> on Egyptian traffic signs; diagnosed domain shifts via spectral clustering.</li>
+              <li>Scraped web traffic imagery via BeautifulSoup, isolated ROIs with morphological image processing, and trained a VGG16 classifier achieving <strong>95.42%</strong> accuracy.</li>
+              <li>Co-developed a rapid catheter and tube detection pipeline in chest X-rays (<strong>MIUA 2022</strong>) achieving <strong>96.73% ROC AUC</strong> and 91.92% test accuracy.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="role">
+          <div class="role-date">Jan 2020 – Mar 2020</div>
+          <div>
+            <div class="role-title">R&amp;D Intern</div>
+            <div class="role-org">DilenyTech · Giza</div>
+            <ul>
+              <li>Built breast cancer image classification with OpenCV and classical ML, plus an end-to-end automated testing pipeline for deep learning models.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="role">
+          <div class="role-date">Jun 2019 – Jul 2019</div>
+          <div>
+            <div class="role-title">Research Intern</div>
+            <div class="role-org">ONE Lab, Cairo University</div>
+            <ul>
+              <li>Developed EEG seizure detection using LeNet CNN classifiers on FFT spectrograms.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects">
+      <div class="section-header">
+        <h2>Selected Projects</h2>
+        <span class="section-tag">LLMOps · MLOps · Data Systems</span>
+      </div>
+
+      <div class="grid-2">
+        <article class="card">
+          <div>
+            <div class="card-top">
+              <h3>Production RAG Product Recommender</h3>
+              <span class="card-date">Jan 2026</span>
+            </div>
+            <p>Llama 3 + AstraDB retrieval service served via Flask on Kubernetes (GCP) with live Prometheus and Grafana observability.</p>
+          </div>
+          <div>
+            <div class="tags" style="margin-bottom: 0.75rem;">
+              <span class="tag">Llama 3</span>
+              <span class="tag">AstraDB</span>
+              <span class="tag">Kubernetes</span>
+              <span class="tag">GCP</span>
+              <span class="tag tag-coral">Prometheus/Grafana</span>
+            </div>
+            <a href="https://github.com/emanehabn" target="_blank" rel="noopener">View on GitHub →</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div>
+            <div class="card-top">
+              <h3>LLMOps Anime Recommender</h3>
+              <span class="card-date">Dec 2025</span>
+            </div>
+            <p>End-to-end LangChain RAG system powered by Llama 3 on Groq and ChromaDB, covering data ingestion through Kubernetes deployment on GCP.</p>
+          </div>
+          <div>
+            <div class="tags" style="margin-bottom: 0.75rem;">
+              <span class="tag">LangChain</span>
+              <span class="tag">Groq</span>
+              <span class="tag">ChromaDB</span>
+              <span class="tag">Kubernetes</span>
+            </div>
+            <a href="https://github.com/emanehabn" target="_blank" rel="noopener">View on GitHub →</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div>
+            <div class="card-top">
+              <h3>Phishing Detection MLOps Pipeline</h3>
+              <span class="card-date">Dec 2025</span>
+            </div>
+            <p>Modular ingestion, validation, transformation, and training pipeline with MLflow/DagsHub tracking, GitHub Actions CI/CD, and Docker deployment on AWS.</p>
+          </div>
+          <div>
+            <div class="tags" style="margin-bottom: 0.75rem;">
+              <span class="tag">MLflow</span>
+              <span class="tag">DagsHub</span>
+              <span class="tag">GitHub Actions</span>
+              <span class="tag tag-coral">AWS EC2/ECR/S3</span>
+            </div>
+            <a href="https://github.com/emanehabn" target="_blank" rel="noopener">View on GitHub →</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div>
+            <div class="card-top">
+              <h3>NASA APOD ETL Pipeline</h3>
+              <span class="card-date">Oct 2025</span>
+            </div>
+            <p>Scheduled Apache Airflow (Astro) pipeline extracting NASA's Astronomy Picture of the Day API into PostgreSQL, containerized with Docker.</p>
+          </div>
+          <div>
+            <div class="tags" style="margin-bottom: 0.75rem;">
+              <span class="tag">Airflow</span>
+              <span class="tag">PostgreSQL</span>
+              <span class="tag">Docker</span>
+              <span class="tag">ETL</span>
+            </div>
+            <a href="https://github.com/emanehabn" target="_blank" rel="noopener">View on GitHub →</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- PUBLICATIONS -->
+    <section id="publications">
+      <div class="section-header">
+        <h2>Publications</h2>
+        <span class="section-tag">Peer-Reviewed & Preprints</span>
+      </div>
+
+      <div class="pub-list">
+        <div class="pub-item">
+          <div>
+            <div class="pub-title">A geometry-aware Mixture-of-Experts distributionally robust optimization framework</div>
+            <div class="pub-meta">Manuscript under submission</div>
+          </div>
+          <span class="pub-venue preprint">Under Submission</span>
+        </div>
+
+        <div class="pub-item">
+          <div>
+            <div class="pub-title">Pixel-level understanding of a world in motion within a neural encoding framework</div>
+            <div class="pub-meta"><a href="#" target="_blank" rel="noopener">DOI / Paper Link →</a></div>
+          </div>
+          <span class="pub-venue">Sci. Rep. 2026</span>
+        </div>
+
+        <div class="pub-item">
+          <div>
+            <div class="pub-title">OOD generalization for knee calcium deposition under X-ray manufacturer shift</div>
+            <div class="pub-meta"><a href="#" target="_blank" rel="noopener">DOI / Paper Link →</a></div>
+          </div>
+          <span class="pub-venue">MEDI 2026</span>
+        </div>
+
+        <div class="pub-item">
+          <div>
+            <div class="pub-title">Pixel-level understanding of a world in motion (Poster)</div>
+            <div class="pub-meta"><a href="#" target="_blank" rel="noopener">Poster Link →</a></div>
+          </div>
+          <span class="pub-venue">NeurIPS WiML 2026</span>
+        </div>
+
+        <div class="pub-item">
+          <div>
+            <div class="pub-title">Dynamics-based neural encoding with inter-intra region connectivity (Poster)</div>
+            <div class="pub-meta"><a href="#" target="_blank" rel="noopener">Poster Link →</a></div>
+          </div>
+          <span class="pub-venue">NeurIPS WiML 2024</span>
+        </div>
+
+        <div class="pub-item">
+          <div>
+            <div class="pub-title">A survey on African computer vision datasets, topics, and researchers</div>
+            <div class="pub-meta"><a href="#" target="_blank" rel="noopener">DOI / Paper Link →</a></div>
+          </div>
+          <span class="pub-venue">JAIR 2024</span>
+        </div>
+
+        <div class="pub-item">
+          <div>
+            <div class="pub-title">Towards a better understanding of the computer vision research community in Africa</div>
+            <div class="pub-meta"><a href="#" target="_blank" rel="noopener">DOI / Paper Link →</a></div>
+          </div>
+          <span class="pub-venue">EAAMO 2023</span>
+        </div>
+
+        <div class="pub-item">
+          <div>
+            <div class="pub-title">Efficient pipeline for rapid detection of catheters and tubes in chest radiographs</div>
+            <div class="pub-meta"><a href="#" target="_blank" rel="noopener">DOI / Paper Link →</a></div>
+          </div>
+          <span class="pub-venue">MIUA 2022</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills">
+      <div class="section-header">
+        <h2>Technical Skills</h2>
+        <span class="section-tag">Stack & Research Methods</span>
+      </div>
+
+      <div class="skills-grid">
+        <div class="skill-group">
+          <h3>ML & Computer Vision</h3>
+          <p>PyTorch, scikit-learn, OpenCV, Hugging Face, Object Detection, Video Processing, Knowledge Distillation, Domain Generalization, Robust Optimization, Mixture-of-Experts, Event-Based Vision, Spiking Neural Networks</p>
+        </div>
+        <div class="skill-group">
+          <h3>LLMs & GenAI</h3>
+          <p>RAG, LangChain, vLLM, LLaMA-Factory (Fine-Tuning), LoRA, Vector Search (Pinecone, ChromaDB, AstraDB), Groq, OpenAI, NemoClaw, OpenClaw, Hermes</p>
+        </div>
+        <div class="skill-group">
+          <h3>MLOps & Cloud</h3>
+          <p>Docker, Kubernetes, GitHub Actions CI/CD, MLflow, DVC, DagsHub, Airflow, Prometheus, Grafana, AWS (EC2, S3, ECR), GCP (Compute Engine), FastAPI, Flask, PostgreSQL, MongoDB</p>
+        </div>
+        <div class="skill-group">
+          <h3>Languages</h3>
+          <p>Python, SQL, Bash, C++ (basic)</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- EDUCATION, CERTS & AWARDS -->
+    <section id="education">
+      <div class="section-header">
+        <h2>Education, Certifications & Recognition</h2>
+        <span class="section-tag">Academic & Community</span>
+      </div>
+
+      <div class="two-col">
+        <div>
+          <h3 style="font-size: 1rem; margin-bottom: 0.9rem;">Education</h3>
+          <ul class="list-clean" style="margin-bottom: 1.75rem;">
+            <li>
+              <strong>M.Sc. Informatics (Computer Vision & ML)</strong> — Nile University (Expected Dec 2026 · GPA 3.41/4.00)<br />
+              <em>Thesis: A Geometry-Aware Out-of-Distribution Generalization Framework: Towards Vendor-Agnostic Radiographic Diagnosis</em>
+            </li>
+            <li>
+              <strong>B.Sc. Computer and Systems Engineering</strong> — Al-Azhar University (2014–2019)
+            </li>
+          </ul>
+
+          <h3 style="font-size: 1rem; margin-bottom: 0.9rem;">Certifications</h3>
+          <ul class="list-clean">
+            <li><strong>AWS Certified AI Practitioner</strong> · May 2026</li>
+            <li><strong>Google Cloud Certified: Generative AI Leader</strong> · May 2026</li>
+            <li><strong>NVIDIA: AI Infrastructure and Operations Fundamentals</strong> · May 2026</li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 style="font-size: 1rem; margin-bottom: 0.9rem;">Awards, Fellowships & Community</h3>
+          <ul class="list-clean">
+            <li><strong>ICTP Advanced School in Applied ML</strong> — Uncertainty &amp; Robustness of DL Models (2026)</li>
+            <li><strong>ACVSS African Computer Vision Summer School</strong> — Nairobi, Scholarship (2024)</li>
+            <li><strong>Fatima Fellowship</strong> — Research Fellow, OOD Detection for CV (2023)</li>
+            <li><strong>Deep Learning Indaba</strong> — Accra, Scholarship, Reviewer &amp; CV4Africa Organizer (2023)</li>
+            <li><strong>M.Sc. Postgraduate Research Scholarship</strong> — Nile University (2020)</li>
+            <li><strong>2nd Place, DAAD GED-PerMed Hackathon</strong> — Drug-to-genetic profile ML tool (2020)</li>
+            <li><strong>1st Place, UN Health 2.0 Decoding Health Challenge</strong> — Food recognition for diabetes (2019)</li>
+            <li><strong>Community & Mentorship:</strong> Organizer for DS4Health, CV4Africa &amp; IndabaX Egypt (2020–2026); Mentor for Stanford CS231n study cohort at Motoon (2022–2023)</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container">
+      © <span id="year"></span> Eman Ehab Nasef · Built for GitHub Pages ·
+      <a href="mailto:emanehab.ieee@gmail.com">emanehab.ieee@gmail.com</a>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    const btn = document.getElementById('themeToggle');
+    const saved = localStorage.getItem('theme');
+    if (saved === 'dark') {
+      document.documentElement.setAttribute('data-theme', 'dark');
+      btn.textContent = 'Light';
+    }
+
+    btn.addEventListener('click', () => {
+      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      if (isDark) {
+        document.documentElement.removeAttribute('data-theme');
+        localStorage.setItem('theme', 'light');
+        btn.textContent = 'Dark';
+      } else {
+        document.documentElement.setAttribute('data-theme', 'dark');
+        localStorage.setItem('theme', 'dark');
+        btn.textContent = 'Light';
+      }
+    });
+  </script>
+
+</body>
+</html>
